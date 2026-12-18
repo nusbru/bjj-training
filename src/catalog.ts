@@ -1141,7 +1141,7 @@ export const options: Record<string, string[]> = {
 }
 export const choices = (base: string) =>
   cardioIds.includes(base) ? cardioIds : [base, ...(options[base] ?? [])]
-export const media = (name: string) => `/media/${name}.webp`
+export const media = (name: string) => `${import.meta.env.BASE_URL}media/${name}.webp`
 export function dose(id: string, value = catalog[id].value) {
   const ex = catalog[id]
   return (

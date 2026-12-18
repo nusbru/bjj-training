@@ -16,16 +16,14 @@ export default defineConfig({
         background_color: '#0c0c10',
         theme_color: '#0c0c10',
         display: 'standalone',
-        start_url: '/',
         icons: [192, 512].map((size) => ({
-          src: `/icon-${size}.png`,
+          src: `icon-${size}.png`,
           sizes: `${size}x${size}`,
           type: 'image/png',
         })),
       },
       workbox: {
         globPatterns: ['**/*.{html,js,css,woff2,webp,svg,png,txt}'],
-        navigateFallback: '/index.html',
       },
     }),
   ],

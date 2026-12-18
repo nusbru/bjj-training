@@ -4,7 +4,7 @@ import { createSession, original, pause } from '../src/domain.ts'
 const button = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
 const click = (p: Page, name: string) => button(p, name).click()
 async function open(p: Page, hash = 'semana') {
-  await p.goto('/#' + hash)
+  await p.goto('./#' + hash)
   await p.locator('main').waitFor()
 }
 async function begin(p: Page, name: string) {
@@ -89,18 +89,22 @@ test('removed pages fall back to the schedule and Sunday has no logging or sessi
 
 test('A works offline with temporary replacement, rest adjustment, pause and immediate reload', async ({
   page,
+  baseURL,
 }) => {
   await open(page)
-  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+  const scope = await page.evaluate(async () => (await navigator.serviceWorker.ready).scope)
+  expect(scope).toBe(baseURL)
   await page.context().setOffline(true)
   await page.reload()
+  await expect(page.locator('.brand img')).not.toHaveJSProperty('naturalWidth', 0)
+  await expect(page.locator('.hero-image')).not.toHaveJSProperty('naturalWidth', 0)
   await begin(page, 'A')
   for (let i = 0; i < 5; i++) await click(page, 'Concluir etapa')
   await click(page, 'Ver técnica')
   await page.getByRole('dialog').getByText('Substituir exercício').click()
   await button(page, 'Usar').first().click()
   await expect(page.locator('h1')).toHaveText('Box Squat com halter')
-  await expect(page.locator('.session .demo')).toHaveJSProperty('complete', true)
+  await expect(page.locator('.session .demo')).not.toHaveJSProperty('naturalWidth', 0)
   await click(page, 'Concluir série')
   await expect(page.locator('h1')).toContainText('Remada unilateral')
   await expect(page.getByText('10 rep. por lado')).toBeVisible()
@@ -223,7 +227,7 @@ test('English search, filters, library substitution and plan settings persist in
 test('upgrading v1 erases personal records, including pending fields, preserving active adjustments and paused session', async ({
   page,
 }) => {
-  await page.goto('/anatomia.txt')
+  await page.goto('./anatomia.txt')
   const plan = original('C')
   plan.minutes = 24
   const paused = pause(createSession({ plans: {}, current: null }, 'A'))

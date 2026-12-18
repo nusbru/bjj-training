@@ -1,5 +1,8 @@
 import { defineConfig } from '@playwright/test'
 
+const deployedURL = process.env.PLAYWRIGHT_BASE_URL
+const previewURL = 'http://localhost:4174/'
+
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
@@ -9,7 +12,7 @@ export default defineConfig({
   expect: { timeout: 5000 },
   use: {
     actionTimeout: 6000,
-    baseURL: 'http://localhost:4174',
+    baseURL: deployedURL || previewURL,
     viewport: { width: 390, height: 844 },
     locale: 'pt-PT',
     timezoneId: 'Europe/Lisbon',
@@ -17,9 +20,11 @@ export default defineConfig({
     isMobile: true,
     screenshot: 'only-on-failure',
   },
-  webServer: {
-    command: 'npm run preview -- --port 4174 --strictPort',
-    url: 'http://localhost:4174',
-    reuseExistingServer: false,
-  },
+  webServer: deployedURL
+    ? undefined
+    : {
+        command: 'npm run preview -- --port 4174 --strictPort',
+        url: previewURL,
+        reuseExistingServer: false,
+      },
 })

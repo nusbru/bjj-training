@@ -53,7 +53,7 @@ function App() {
       <header className="mast">
         <div className="layout row between">
           <a className="brand row" href="#semana" aria-label="BJJ Strength & Conditioning · Semana">
-            <img src="/icon.svg" alt="" />
+            <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" />
             <span>
               BJJ <em>S&amp;C</em>
             </span>

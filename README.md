@@ -1,5 +1,7 @@
 # BJJ Strength & Conditioning
 
+[Abrir a aplicação](https://nusbru.github.io/bjj-training/)
+
 Aplicação de treino em português europeu. Mostra o plano semanal, orienta os treinos de ginásio e cronometra as sessões de jiu-jitsu. Funciona sem conta e sem ligação à internet depois da primeira abertura online.
 
 ## Utilização
@@ -30,7 +32,11 @@ npm run build
 npm run preview
 ```
 
-A distribuição está em `dist/`. Serve-a na raiz de uma origem HTTPS. A aplicação não precisa de servidor de dados, chaves ou conta. Para instalar, abre o endereço no Chrome em Android ou no Safari em iOS e usa «Adicionar ao ecrã principal». Abre a aplicação instalada pela primeira vez com ligação à internet. O funcionamento offline pressupõe que a instalação do Service Worker terminou. Uma ligação HTTP ao IP da rede local serve para testar o layout; a instalação e a cache offline requerem uma origem segura.
+## Publicação
+
+Cada `push` para `main` executa os testes unitários, compila a aplicação com o caminho indicado pelo GitHub Pages e publica o conteúdo de `dist/` através do GitHub Actions. Para reproduzir a publicação localmente, usa `npm run build -- --base /bjj-training/` e `npm run preview -- --base /bjj-training/`.
+
+A aplicação não precisa de servidor de dados, chaves ou conta. Para instalar, abre o endereço no Chrome em Android ou no Safari em iOS e usa «Adicionar ao ecrã principal». Abre a aplicação instalada pela primeira vez com ligação à internet. O funcionamento offline pressupõe que a instalação do Service Worker terminou. Uma ligação HTTP ao IP da rede local serve para testar o layout; a instalação e a cache offline requerem uma origem segura.
 
 ## Dados e privacidade
 
@@ -56,7 +62,9 @@ npm run build
 npm run test:e2e
 ```
 
-Os testes de navegador usam o conteúdo compilado e iniciam uma pré-visualização na porta 4174. Cobrem a navegação em ecrãs de telemóvel e computador, os três treinos, o jiu-jitsu, as substituições, a retoma da sessão, a utilização offline e a eliminação de dados antigos. Os avisos sonoros dos cronómetros dependem do navegador e podem ficar suspensos com o ecrã bloqueado.
+Os testes de navegador usam o conteúdo compilado e iniciam uma pré-visualização na porta 4174. Para testar a versão publicada, usa `PLAYWRIGHT_BASE_URL=https://nusbru.github.io/bjj-training/ npm run test:e2e`.
+
+Os testes cobrem a navegação em ecrãs de telemóvel e computador, os três treinos, o jiu-jitsu, as substituições, a retoma da sessão, a utilização offline e a eliminação de dados antigos. Os avisos sonoros dos cronómetros dependem do navegador e podem ficar suspensos com o ecrã bloqueado.
 
 ## Créditos
 
